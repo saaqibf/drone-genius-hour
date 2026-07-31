@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Drones for Land, Air &amp; Sea — MindFuel Genius Hour</title>
+<style>
+  :root{--purple:#5F55C9;--purple-deep:#4A41A8;--purple-light:#7B72D6;--purple-tint:#EFEDFB;
+    --purple-line:#E4E0F5;--orange:#F7901E;--orange-deep:#DE7C0C;--orange-tint:#FEF4E6;
+    --bg:#F7F6FC;--text:#1A1A2E;--muted:#5C5C72;--faint:#8C8CA3;
+    --r:14px;--shadow:0 1px 2px rgba(29,17,74,.04),0 6px 20px rgba(95,85,201,.08);}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);
+    background-image:radial-gradient(1200px 400px at 50% -160px,#EDEAFB 0%,rgba(247,246,252,0) 70%);
+    color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+  header{background:linear-gradient(120deg,var(--purple-deep),var(--purple) 55%,var(--purple-light));
+    color:#fff;padding:34px 28px;box-shadow:0 2px 20px rgba(74,65,168,.28)}
+  .hwrap{max-width:940px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .chip{background:rgba(255,255,255,.16);border-radius:12px;padding:7px;display:flex;flex:none}
+  header h1{font-size:1.6rem;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+  header p{opacity:.9;font-size:.95rem;margin-top:4px}
+  .kicker{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.78}
+  .wrap{max-width:940px;margin:26px auto 0;padding:0 20px}
+  .card{background:#fff;border:1px solid var(--purple-line);border-radius:var(--r);box-shadow:var(--shadow);
+    padding:26px;margin-bottom:20px}
+  h2{font-size:1.15rem;color:var(--purple-deep);margin-bottom:6px;letter-spacing:-.01em}
+  h2 .num{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;
+    background:var(--purple);color:#fff;font-size:.82rem;margin-right:9px;vertical-align:middle}
+  h3{font-size:.97rem;margin:20px 0 6px;color:var(--text)}
+  p,li{font-size:.92rem;color:var(--muted)}
+  li{margin-bottom:6px}
+  ul,ol{padding-left:20px;margin:8px 0}
+  b,strong{color:var(--text)}
+  .lead{font-size:1rem;color:var(--text)}
+  .timing{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+  .slot{flex:1 1 170px;background:var(--purple-tint);border-radius:11px;padding:13px 15px}
+  .slot b{display:block;font-size:.9rem}
+  .slot span{font-size:.8rem;color:var(--muted)}
+  .slot .mins{font-size:1.35rem;font-weight:800;color:var(--purple);line-height:1.1}
+  .btn{display:inline-block;background:var(--orange);color:#fff;text-decoration:none;font-weight:700;
+    font-size:.9rem;padding:12px 22px;border-radius:9px;margin:6px 8px 6px 0;
+    box-shadow:0 1px 2px rgba(29,17,74,.05);transition:background .15s}
+  .btn:hover{background:var(--orange-deep)}
+  .btn.p{background:var(--purple)}.btn.p:hover{background:var(--purple-deep)}
+  .rule{border:none;border-top:1px solid var(--purple-line);margin:22px 0}
+  .role{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .role div{flex:1 1 190px;border:1px solid var(--purple-line);border-radius:11px;padding:13px 15px}
+  .role b{display:block;color:var(--purple-deep);font-size:.87rem;letter-spacing:.03em}
+  .levels{margin-top:12px}
+  .lv{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:11px;margin-bottom:9px;
+    background:linear-gradient(90deg,var(--purple-tint),#fff);border:1px solid var(--purple-line)}
+  .lv .badge{flex:none;font-size:1.5rem;line-height:1}
+  .lv b{display:block;font-size:.92rem}
+  .callout{background:var(--orange-tint);border:1px solid #F3D9AE;border-radius:11px;padding:15px 18px;margin-top:16px}
+  .callout b{color:#7A4C05}
+  .callout p{color:#7A4C05;font-size:.88rem}
+  code{background:var(--purple-tint);padding:2px 7px;border-radius:5px;font-size:.86rem;color:var(--purple-deep);
+    font-family:ui-monospace,Menlo,monospace}
+  .blocks{background:#241F44;color:#E8E4FF;border-radius:11px;padding:15px 18px;margin:10px 0;
+    font-family:ui-monospace,Menlo,monospace;font-size:.85rem;line-height:1.8;white-space:pre-wrap}
+  table{border-collapse:collapse;width:100%;margin-top:12px;font-size:.88rem}
+  th{background:var(--purple);color:#fff;text-align:left;padding:9px 13px;font-size:.75rem;
+    text-transform:uppercase;letter-spacing:.05em}
+  td{padding:9px 13px;border-bottom:1px solid #F1EEFA;color:var(--muted)}
+  tr:nth-child(even) td{background:#FBFAFE}
+  footer{text-align:center;padding:32px 20px 44px;font-size:.8rem;color:var(--faint);line-height:1.8}
+  @media(max-width:640px){header{padding:24px 18px}header h1{font-size:1.28rem}.card{padding:18px}.wrap{padding:0 13px}}
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+  <span class="chip"><svg viewBox="0 0 120 120" width="40" height="40"><circle cx="60" cy="62" r="40" fill="none" stroke="#fff" stroke-width="8"/><g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M60 42c-7-7-19-4-21 5-8 1-12 9-8 16-4 6 0 15 8 16 3 8 14 10 21 4"/><path d="M60 42c7-7 19-4 21 5 8 1 12 9 8 16 4 6 0 15-8 16-3 8-14 10-21 4"/><path d="M60 42v41"/></g><path d="M96 20l4.5 9.5L110 34l-9.5 4.5L96 48l-4.5-9.5L82 34l9.5-4.5z" fill="#F7901E"/></svg></span>
+  <div>
+    <div class="kicker">MindFuel Genius Hour · Intro Level</div>
+    <h1>Smart Drones for Land, Air &amp; Sea</h1>
+    <p>Fly the mission. Code the rescue. Command in 3-Space.</p>
+  </div>
+</div></header>
+
+<div class="wrap">
+
+<div class="card">
+  <p class="lead"><b>Students step into Mission Control and think like drone pilots</b> — navigating in three dimensions, planning flight paths, and coding autonomous missions in free browser tools. No installs, no accounts, no passcodes. Works on any Chromebook.</p>
+  <div class="timing">
+    <div class="slot"><span class="mins">5</span><b>Intro</b><span>min · Mission Control briefing</span></div>
+    <div class="slot"><span class="mins">15</span><b>Skills Builder</b><span>min · 8 short steps</span></div>
+    <div class="slot"><span class="mins">30</span><b>Design &amp; Build</b><span>min · Storm Response</span></div>
+    <div class="slot"><span class="mins">10</span><b>Sharing</b><span>min · flights + careers</span></div>
+  </div>
+  <hr class="rule">
+  <a class="btn" href="https://codeAIR.vex.com" target="_blank" rel="noopener">Open VEXcode AIR →</a>
+  <a class="btn p" href="https://vr.vex.com" target="_blank" rel="noopener">Open VEXcode VR →</a>
+  <a class="btn p" href="Smart_Drones_Land_Air_Sea_GeniusHour.pdf">Download the slide deck (PDF)</a>
+  <p style="margin-top:12px;font-size:.85rem">Both platforms are free, need no login or passcode, and run in a browser.</p>
+</div>
+
+<div class="card">
+  <h2><span class="num">1</span>What students will do</h2>
+  <ul>
+    <li>Learn how drones navigate using <b>X, Y and Z</b> coordinates</li>
+    <li>Build real flight programs with drag-and-drop blocks: take off, climb, navigate, land</li>
+    <li>Rotate through real drone team roles: <b>Pilot, Navigator, Mission Director</b></li>
+    <li>Plan a storm response mission and program a robot to run it</li>
+    <li>Earn drone licence levels, from Rookie Wings to Squadron Leader</li>
+    <li>Connect drone thinking to careers in search and rescue, delivery, agriculture and inspection</li>
+  </ul>
+  <h3>Why it works</h3>
+  <p>Students experience the real workflow of drone programming: <b>plan, code, run, watch, fix</b>. The thinking transfers straight to MindFuel's physical Tello drones.</p>
+  <h3>Who it's for</h3>
+  <p>STEM &amp; Makerspaces · Computational Thinking · Robotics &amp; Coding · Career Exploration. Grades 5–9, no coding experience assumed.</p>
+</div>
+
+<div class="card">
+  <h2><span class="num">2</span>Skills Builder — 15 minutes, 8 steps</h2>
+
+  <h3>1 · What is 3-Space?</h3>
+  <p>Drones don't drive, they fly — three directions at once. <code>X</code> forward and back, <code>Y</code> left and right, <code>Z</code> up and down. Pilots call this 3-Space. Every drone move is just numbers on these three lines.</p>
+
+  <h3>2 · Your cockpit: VEXcode AIR</h3>
+  <p>Open <b>codeAIR.vex.com</b>. No login, no install. Blocks on the left are your controls, the canvas on the right is where your flight program grows. Find these groups: Motion, Sensors, Logic.</p>
+
+  <h3>3 · Every flight has the same shape</h3>
+  <div class="blocks">take off to 500 mm
+(your mission goes here)
+land</div>
+  <p><b>Try it:</b> build those three blocks right now. That is a complete flight plan.</p>
+
+  <h3>4 · Climbing in Z</h3>
+  <div class="blocks">climb up for 500 mm          ← move BY an amount
+climb to z position 1000 mm  ← move TO a position</div>
+  <p>The difference matters. "Go up 500 more" and "go to exactly 1000" are different instructions. Real pilots mix them up, and real crashes happen.</p>
+
+  <h3>5 · Moving in X and Y</h3>
+  <div class="blocks">move forward for 200 mm
+move at 90 degrees for 500 mm   ← fly sideways without turning</div>
+  <p>A drone can slide any direction while facing forward. A car can never do that.</p>
+
+  <h3>6 · The magic block</h3>
+  <div class="blocks">move to x: 1000  y: 1000  z: 1000 mm</div>
+  <p>Give the drone a coordinate and it flies there — diagonal, rising, all in one move. This is how real autonomous drones fly survey routes: <b>not directions, destinations.</b></p>
+
+  <h3>7 · See it move: VEXcode VR</h3>
+  <p>Open <b>vr.vex.com</b>, press <b>Continue to Free</b>, pick a playground. Same block coding, but now you watch the robot carry out every command. If it does the wrong thing, your code told it to. Find the block, fix it, run again. That loop is called <b>debugging</b>, and it is the whole job.</p>
+
+  <h3>8 · The pilot's loop</h3>
+  <p style="font-size:1rem;color:var(--purple-deep);font-weight:700">PLAN → CODE → RUN → WATCH → FIX → repeat</p>
+  <p>Every drone pilot, every programmer, every Mission Control on Earth runs this loop.</p>
+</div>
+
+<div class="card">
+  <h2><span class="num">3</span>Design &amp; Build Challenge — 30 minutes</h2>
+  <p class="lead"><b>YOUR MISSION: Storm Response.</b> A storm has hit the coast. Roads are flooded. You are the drone operator, and Mission Control needs you.</p>
+  <h3>Teams of 2–3. Swap roles after every mission.</h3>
+  <div class="role">
+    <div><b>PILOT</b>Hands on the blocks. Builds and runs the code.</div>
+    <div><b>NAVIGATOR</b>Reads the field and calls the route, one instruction at a time.</div>
+    <div><b>MISSION DIRECTOR</b>Watches the run and writes down what to fix next.</div>
+  </div>
+  <p style="margin-top:10px">Every real drone team on Earth splits the work exactly like this, from search and rescue to film sets.</p>
+
+  <h3>Earn your drone licence</h3>
+  <p>In VEXcode VR — Coral Reef Cleanup or Wall Maze playground.</p>
+  <div class="levels">
+    <div class="lv"><span class="badge">🚁</span><div><b>ROOKIE WINGS</b><span>Fly from base to the far side of the field and back. No crashes.</span></div></div>
+    <div class="lv"><span class="badge">🚁🚁</span><div><b>CERTIFIED PILOT</b><span>Same route, fewer blocks. Every block is battery. Can you do it in under 10?</span></div></div>
+    <div class="lv"><span class="badge">🚁🚁🚁</span><div><b>MISSION COMMANDER</b><span>Plan the whole route on paper first. Build it in one go, then run it. One attempt. That is how real autonomous missions work: the drone flies YOUR plan, not your steering.</span></div></div>
+    <div class="lv"><span class="badge">🚁🚁🚁🚁</span><div><b>SQUADRON LEADER</b><span>Write your route so precisely another pilot could fly it without asking you anything. Trade with a neighbour and fly theirs.</span></div></div>
+  </div>
+  <div class="callout"><b>Facilitator:</b><p>Draw four columns on the whiteboard. Students sign their name as they level up. Signing the board is the prize — no other reward needed.</p></div>
+</div>
+
+<div class="card">
+  <h2><span class="num">4</span>Sharing &amp; Next Steps — 10 minutes</h2>
+  <h3>Show your flight</h3>
+  <ul>
+    <li>What was your route?</li>
+    <li>What went wrong on the way? (Something always does. That's the job.)</li>
+    <li>What did you fix, and how?</li>
+  </ul>
+  <p>The wrong-then-fixed story is the best story in the room. Every pilot has one.</p>
+
+  <h3>This is a real job</h3>
+  <table>
+    <tr><th>Real mission</th><th>The block they just used</th></tr>
+    <tr><td><b>Medical delivery</b> — in Nepal and Rwanda drones carry blood and vaccines to villages roads can't reach</td><td>Coded flight paths, not steering — the Mission Commander run</td></tr>
+    <tr><td><b>Wildfire mapping</b> — pilots fly grid patterns so ground crews know where the edge is moving</td><td>A grid pattern is a loop</td></tr>
+    <tr><td><b>Search and rescue</b> — planned sweeps at exact altitudes</td><td>Altitude control is the Z axis, their first skill of the day</td></tr>
+  </table>
+
+  <h3>Where this goes next</h3>
+  <ul>
+    <li><b>Code the real thing:</b> this same block logic flies MindFuel's Tello drones in person</li>
+    <li><b>Go deeper in VEXcode AIR:</b> sensors, loops and camera blocks they haven't touched</li>
+    <li><b>Dream mission:</b> swarms delivering supplies, inspecting bridges, fighting fires</li>
+  </ul>
+  <p><b>Careers that fly this loop every day:</b> search and rescue drone operator, aerial inspector, precision agriculture pilot, drone delivery engineer, robotics programmer.</p>
+
+  <div class="callout"><b>Closing ritual — one round, one sentence each:</b>
+    <p>"If you had a real drone and one mission, what would you fly?" No wrong answers. No discussion. Just the round. Write the best ones down — they are next session's mission briefs.</p></div>
+</div>
+
+<div class="card">
+  <h2><span class="num">5</span>Why these platforms</h2>
+  <p>Verified live in the browser before this was written:</p>
+  <ul>
+    <li><b>VEX AIR's Simulator tab</b> requires a physical VEX AIR Drone Controller over USB. It is a practice mode for hardware owners, not a virtual simulator. <b>Ruled out</b> for a virtual session.</li>
+    <li><b>DroneBlocks Simulator</b> is Enterprise-membership only and the passcode rotates monthly. <b>Ruled out</b> — this is exactly why the brief said "using primarily VEX since it does not require a pass code."</li>
+    <li><b>VEXcode AIR's Code tab</b> is fully free with real drone motion blocks including <code>move to x y z</code>, which carries the Mission Control 3-Space framing. <b>Chosen.</b></li>
+    <li><b>VEXcode VR</b> is genuinely free via the Continue to Free button, with 15 unlocked playgrounds including Coral Reef Cleanup — which covers the "Sea" in Land, Air &amp; Sea. <b>Chosen.</b></li>
+  </ul>
+  <div class="callout"><b>What a classroom needs:</b><p>A web browser. That's it. Optional: MindFuel Tello drones to fly the same logic in the real world afterwards.</p></div>
+</div>
+
+</div>
+<footer>
+  Smart Drones for Land, Air &amp; Sea · A MindFuel Foundation Genius Hour<br>
+  Built by Saaqib Fagbenro, MindFuel Foundation internship, summer 2026<br>
+  Shared under <a href="https://creativecommons.org/licenses/by/4.0/" style="color:var(--purple)">CC BY 4.0</a> — reuse freely, credit MindFuel Foundation.
+</footer>
+</body>
+</html>
